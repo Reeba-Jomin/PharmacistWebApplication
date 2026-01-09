@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Login Page";
+    Layout = "_AuthLayout";
+}
+
+
+<div class="header-title">Your Health, Our Priority – Welcome to PharmaCare</div>
+
+<div class="auth-wrapper">
+<div class="container1" id="loginPage">
+<form asp-controller="Auth" asp-action="LoginAndSignup" method="post">
+
+    <h2>Secure Login Portal</h2>
+        <input type="email" id="loginEmail" name="loginEmail" placeholder="Registered Email Address" />
+        <input type="password" id="loginPass" name="loginPass" placeholder="Account Password" />
+    <button class="log" type="submit" >Access Account</button>
+
+    <p class="forgot" onclick="showForgot()">Forgot Password?</p>
+          
+    <p class="toggle" onclick="showSignup()">New Customer? Create Your Account</p>
+    <p class="msg" id="loginMsg"></p>
+
+</form>
+</div>
+<!-- SIGNUP PAGE -->
+<div class="container1" id="signupPage" style="display:none;">
+    <form asp-controller="Auth" asp-action="Signup" method="post">
+    <h2>Create Your Account</h2>
+            <input type="text" id="signupName" name="signupName" placeholder="Full Name" required />
+            <input type="email" id="signupEmail" name="signupEmail" placeholder="Your Active Email Address" required />
+            <input type="password" id="signupPass" name="signupPass" placeholder="Create a Strong Password" required />
+            <input type="number" id="signupPhone" name="signupPhone" placeholder="Phone" />
+            <input type="text" id="signupAddress" name="signupAddress" placeholder="Address" />
+            <input type="text" id="status" name="status" placeholder="Status" />
+    <button class="log" type="submit">Register</button>
+        <p class="toggle" onclick="showLogin()">Already a Member? Login Here</p>
+        <p class="msg" id="signupMsg"></p>
+        @if (TempData["Success"] != null)
+        {
+            <p class="msg text-success">@TempData["Success"]</p>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <p class="msg text-danger">@TempData["Error"]</p>
+        }
+            <input type="hidden" id="forceLogin" value="@TempData["ShowLogin"]" />
+</form>    
+</div>
+
+<!-- FORGOT PASSWORD PAGE -->
+<div class="container1" id="forgotPage" style="display:none;">
+    <h2>Reset Password</h2>
+    <input type="email" id="forgotEmail" placeholder="Enter Registered Email" />
+    <input type="password" id="newPass" placeholder="Enter New Password" />
+    <button class="log" onclick="resetPassword()">Update Password</button>
+
+    <p class="toggle" onclick="showLogin()">Back to Login</p>
+    <p class="msg" id="forgotMsg"></p>
+</div>
+</div>

@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Prescription";
+    Layout = "_PharmacistLayout";
+}
+<div class="content">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Prescriptions</h3>
+        <button class="btn btn-primary" onclick="loadUser()">
+            <i class="fas fa-sync"></i> Refresh
+        </button>
+    </div>
+
+    <section class="panel">
+        <div style="overflow:auto">
+            <table class="blue-table" id="presTable" >
+           
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Doctor</th>
+                        <th>Issued</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="presTable tbody"></tbody>
+            </table>
+        </div>
+    
+</section>
+
+</div>
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderPrescriptions();
+        });
+    </script>
+}

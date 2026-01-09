@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Cart & Prescription";
+}
+<div class="content">
+    <div class="container-fluid py-5">
+        <div class="row">
+            <!-- Medicines List Section -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0" style="color: white;"><i class="bi bi-cart3"></i> Your Cart</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="medicinesList">
+                            <!-- Medicines will be populated here by jQuery -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prescription Upload Section -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 sticky-top">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0" style="color: white;"><i class="bi bi-file-earmark-pdf"></i> Upload Prescription</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="prescriptionForm">
+                            <div class="mb-3">
+                                <label for="prescriptionFile" class="form-label fw-bold">Select Prescription File</label>
+                                <input type="file" class="form-control" id="prescriptionFile" accept=".pdf,.jpg,.png,.jpeg" required>
+                                <small class="text-muted">Accepted: PDF, JPG, PNG (Max 5MB)</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Customer Name</label>
+                                <input class="form-control" id="userCustomer" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="userDoctor" class="form-label fw-bold">Doctor's Name</label>
+                                <input type="text" class="form-control" id="userDoctor" placeholder="Enter doctor's name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="notes" class="form-label fw-bold">Additional Notes</label>
+                                <textarea class="form-control" id="notes" rows="3" placeholder="Any special instructions..."></textarea>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-success btn-lg fw-bold" id="proceedBtn" data-url="@Url.Action("timer", "Prescription")">
+                                    <i class="bi bi-arrow-right"></i> PROCEED
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

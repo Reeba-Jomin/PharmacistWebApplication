@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Support";
+}
+<div class="content">
+    <div class="layout">
+
+        <main class="main">
+            <div class="main-inner">
+                <!-- Header -->
+                <!-- Create Ticket -->
+                <section class="card">
+                    <h2 class="card-title d-flex align-items-center gap-2 fw-bold" style="color: var(--royal-dark);">
+                        <i class="bi bi-plus-circle text-primary"></i>
+                        Create Ticket
+                    </h2>
+                    <h5 class="fw-bold mb-3">Need Assistance?</h5>
+
+                    <p class="mb-4">If you are facing any issues, feel free to reach out to our support team.</p>
+                    <!-- USER INFO BOX -->
+                    <div class="user-box">
+                        <div class="user-avatar" id="userInitials">CU</div>
+                        <div class="user-grid">
+                            <div class="user-item">
+                                <div class="user-item-label">Username</div>
+                                <div class="user-item-value" id="currentUsername">customer01</div>
+                            </div>
+                            <div class="user-item">
+                                <div class="user-item-label">Customer Name</div>
+                                <div class="user-item-value" id="welcomeUser"></div>
+                            </div>
+                            <div class="user-item">
+                                <div class="user-item-label">Customer ID</div>
+                                <div class="user-item-value" id="currentUserId">CUST-1001</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ISSUE FORM -->
+                    <form id="ticketForm" class="needs-validation" novalidate>
+                        <div class="form-row">
+                            <label class="form-label" for="issueDescription">Describe your Issue</label>
+                            <textarea id="issueDescription" class="form-control" placeholder="Describe your problem (e.g., wrong medicine delivered, payment issue, dosage clarification...)" required></textarea>
+                            <div class="invalid-feedback">Please provide a brief description.</div>
+                            <div class="form-help">This description will be sent to the pharmacist.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2" id="submitBtn">
+                            <i class="bi bi-send"></i>
+                            <span>Raise Ticket</span>
+                            <span class="spinner-border spinner-border-sm ms-2 d-none" id="submitSpinner" role="status" aria-hidden="true"></span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Tickets table -->
+                <section class="card">
+                    <div class="ticket-header-row">
+                        <h2 class="card-title mb-0 d-flex align-items-center gap-2">
+                            <i class="bi bi-ticket-detailed text-primary"></i>
+                            Your Tickets
+                        </h2>
+                        <span class="ticket-count"><span id="ticketCount">0</span> total</span>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Ticket ID</th>
+                                    <th scope="col">Customer ID</th>
+                                    <th scope="col">Issue</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketsBody">
+                                <!-- Example row:
+                                <tr>
+                                  <td>TK-0001</td>
+                                  <td>CUST-1001</td>
+                                  <td>Payment failed</td>
+                                  <td><span class="badge-open"><i class="bi bi-exclamation-circle"></i> Open</span></td>
+                                </tr>
+                                -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="emptyState" class="text-muted mt-2">
+                        No tickets yet. Raise your first ticket above.
+                    </p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast container -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi bi-check-circle me-2"></i>Ticket created successfully!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Analytics Page";
+    Layout = "_AdminLayout";
+}
+ <div class="content">
+    <div id="analytics" class="section">
+        <div class="header">
+            <h1><i class="fas fa-chart-pie"></i> Sales Analytics</h1>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Sales by Product Type</div>
+                    <div class="card-body">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Revenue Trend</div>
+                    <div class="card-body">
+                        <div id="revenueTrend">
+                            <p><strong>Total Revenue:</strong> <span class="rupee-symbol">₹</span><span id="analyticsRevenue">80000</span></p>
+                            <p><strong>Avg Transaction:</strong> <span class="rupee-symbol">₹</span><span id="avgTransaction">100000</span></p>
+                            <!-- <p><strong>Payment Methods:</strong></p> -->
+                            <div id="paymentMethodStats"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+   </div>

@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Dashboard Page";
+    Layout = "_PharmacistLayout";
+}
+<div class="content ">
+    <h3>Dashboard</h3>
+
+    <div class="row g-3">
+        <div class="col-md-3"><div class="card p-3 small-card"><h6>Low Stock</h6><div id="lowStockList"></div></div></div>
+        <div class="col-md-3"><div class="card p-3 small-card"><h6>Pending Prescriptions</h6><div id="pendingPresList"></div></div></div>
+        <div class="col-md-3"><div class="card p-3 small-card"><h6>Today’s Bills</h6><div id="todaysBills"></div></div></div>
+        <div class="col-md-3"><div class="card p-3 small-card"><h6>Open Tickets</h6><div id="openTickets"></div></div></div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h5>Recent Activity</h5>
+            <ul id="activityLog" class="list-unstyled"></ul>
+        </div>
+    </div>
+
+</div>

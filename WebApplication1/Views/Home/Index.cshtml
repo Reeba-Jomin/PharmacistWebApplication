@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <div class="content">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <span class="navbar-brand" id="welcomeUser">Welcome, @Context.Session.GetString("Username")</span>
+
+                <span class="text-white fw-bold ms-auto" style="font-size: 18px;">
+                    🛒 Cart: <span id="cartCount">0</span>
+                </span>
+            </div>
+        </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="contain mt-4">
+
+        <!-- Header + Filter -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold" style="color: var(--royal-dark);">
+                Available Medicines
+            </h3>
+
+            <select id="filterCategory" class="form-select w-auto">
+                <option value="ALL">All</option>
+                <option value="Tablet">Tablet</option>
+                <option value="Syrup">Syrup</option>
+                <option value="Injection">Injection</option>
+            </select>
+        </div>
+
+        <!-- Medicine List -->
+        <div class="row" id="medicineList">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card medicine-card p-3"
+                             data-category="@item.Category">
+
+                            <img src="@Url.Content(item.ImagePath)"
+                                 class="medicine-img mb-3"
+                                 width="70" />
+
+                            <h5 class="fw-bold">@item.medicineName</h5>
+
+                            <p class="text-muted mb-2">
+                                <strong>Category:</strong> @item.Category <br>
+                                <strong>Price:</strong> ₹@item.Price <br>
+                                <strong>Stock:</strong> @item.StockQuantity <br>
+                                <strong>Expiry:</strong> @item.ExpiryDate.ToShortDateString()
+                            </p>
+
+                            <div class="d-flex align-items-center mt-2">
+                                <button class="btn btn-danger btn-sm minusBtn"
+                                        data-id="@item.MedicineId">
+                                    -
+                                </button>
+
+                                <span class="mx-3 fw-bold qty"
+                                      id="qty_@item.MedicineId">0</span>
+
+                                <button class="btn btn-success btn-sm plusBtn"
+                                        data-id="@item.MedicineId">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+        </div>
+
+            <button class="btn cart-btn fw-bold" id="goToCart" style="background: #ffc107;" data-url="@Url.Action("carted_med", "Prescription")">Go To Cart ➜</button>
+    </div>
+    </div>
+</div>

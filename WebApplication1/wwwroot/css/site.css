@@ -1,0 +1,929 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+        position: relative;
+        min-height: 100%;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+:root {
+    --royal-dark: #0d1b3d;
+    --royal: #1e3a8a;
+    --card-bg: #ffffff;
+    --brand-blue: #0d6efd;
+    --bg-body: #f5f7fb;
+    --card-bg: #ffffff;
+    --text-main: #222;
+    --text-muted: #6c757d;
+    --royal-dark: #07245a;
+    --royal: #0a3d91;
+    --sky: #dff4ff;
+    --card-border: #c9d8ef;
+}
+
+body {
+    background: var(--sky);
+    font-family: "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    margin-bottom: 60px;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg, var(--royal-dark), var(--royal));
+    padding: 12px 20px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.15);
+}
+
+#welcomeUser {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Card */
+.medicine-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    transition: 0.3s ease;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+    .medicine-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+.medicine-img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.quantityBtn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+}
+
+.qty {
+    font-size: 18px;
+    width: 30px;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Category Dropdown */
+#filterCategory {
+    border-radius: 10px;
+    padding: 6px 12px;
+    border: 2px solid var(--royal);
+    cursor: pointer;
+}
+
+    #filterCategory:hover {
+        border-color: var(--accent);
+    }
+
+/* Go to cart button */
+.cart-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 30px;
+    background: #ffc107;
+    color: #000;
+    border-radius: 30px;
+    padding: 14px 22px;
+    font-size: 17px;
+    font-weight: 600;
+    box-shadow: 0 5px 12px rgba(255,193,7,0.4);
+    transition: 0.3s;
+}
+
+    .cart-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 15px rgba(255,193,7,0.6);
+    }
+
+.content {
+    padding: 15px 30px;
+    overflow: visible;
+    margin-top: 50px;
+}
+
+.success-banner {
+    background: linear-gradient(90deg, #28a745, #20c997);
+    color: white;
+    padding: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+h2 {
+    color: #007bff;
+    font-weight: 700;
+}
+
+.order-card {
+    border-radius: 15px;
+    background: #ffffff;
+    border: 2px solid #007bff;
+    margin-bottom: 30px;
+}
+
+.table thead {
+    background: linear-gradient(90deg, #007bff, #6610f2);
+    color: #fff;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f9ff;
+    transition: 0.3s;
+}
+
+.btn-success {
+    background: linear-gradient(90deg, #28a745, #85e085);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+}
+
+    .btn-success:hover {
+        background: linear-gradient(90deg, #85e085, #28a745);
+        transform: scale(1.05);
+    }
+
+#welcomeUser {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Global Styles */
+:root {
+    --royal-dark: #002366;
+    --royal: #4169e1;
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-bg: #f8f9fa;
+    --border-color: #dee2e6;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    overflow-x: hidden;
+}
+
+/* Navbar Styles */
+
+.custom-navbar .container-fluid {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+
+
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+/* Card Styles */
+.card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+    }
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    padding: 1.25rem;
+    font-weight: 600;
+}
+
+.card.sticky-top {
+    z-index: 1; /* keep it sticky but below dropdowns */
+}
+
+/* Medicine Card Styles */
+.medicine-card {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+    .medicine-card:hover {
+        background: #f8f9fa;
+        border-left-color: var(--success-color);
+    }
+
+.medicine-icon {
+    font-size: 2rem;
+    text-align: center;
+    background: #f0f0f0;
+    padding: 0.5rem;
+    border-radius: 8px;
+    min-width: 60px;
+}
+
+/* Form Styles */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1.5px solid var(--border-color);
+    padding: 0.625rem 0.875rem;
+    transition: border-color 0.3s ease;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+    }
+
+.form-label {
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+/* Button Styles */
+.btn {
+    border-radius: 8px;
+    padding: 0.625rem 1.25rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary, .btn-success {
+    border: none;
+}
+
+    .btn-primary:hover, .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+.btn-outline-danger:hover {
+    transform: scale(1.05);
+}
+
+/* Timer Page Styles */
+.timer-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.medicine-icon {
+    font-size: 2.5rem;
+}
+
+.medicine-name {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Timer Card */
+.timer-card {
+    position: relative;
+    z-index: 10;
+    border-radius: 16px;
+    animation: slideIn 0.5s ease-out;
+}
+
+
+
+.content.sidebar-active {
+    margin-left: 240px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%) !important;
+}
+
+/* Timer Display */
+.timer-display {
+    margin: 2rem 0;
+}
+
+.timer-number {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    display: block;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Progress Bar */
+.progress {
+    border-radius: 8px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    transition: width 0.3s linear;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* Sticky Positioning */
+.sticky-top {
+    z-index: 5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .medicine-card {
+        padding: 0.75rem;
+    }
+
+    .timer-number {
+        font-size: 3rem;
+    }
+
+    .medicines-background {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+
+    .container-fluid {
+        padding: 1rem;
+    }
+
+    .custom-navbar {
+        margin-left: 252px;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .medicine-card .row {
+        flex-wrap: wrap;
+    }
+
+    .medicine-card .col-auto {
+        margin-top: 0.5rem;
+    }
+
+    .timer-number {
+        font-size: 2.5rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .navbar {
+        margin-left: 0;
+    }
+}
+
+/* Utility Classes */
+.text-balance {
+    text-wrap: balance;
+}
+
+.shadow-sm {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Hover Effects */
+.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+/* Remove button interaction */
+.remove-medicine {
+    transition: all 0.3s ease;
+}
+
+    .remove-medicine:hover {
+        background-color: #dc3545 !important;
+        color: white !important;
+    }
+
+/* Input validation */
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+}
+
+.form-control.is-valid {
+    border-color: var(--success-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+
+
+/* Page content push when sidebar is present */
+.content {
+    padding: 20px;
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        left: -240px;
+    }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+    .content {
+        margin-left: 0;
+    }
+
+    #toggleSidebar {
+        display: block;
+    }
+}
+
+#toggleSidebar {
+    font-size: 28px;
+    cursor: pointer;
+    margin: 10px;
+    display: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+    min-width: 320px;
+}
+
+/* Layout (sidebar + main) */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main {
+    flex: 1;
+    padding: 24px 32px;
+}
+
+.main-inner {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Page header (boosted with Bootstrap classes for spacing) */
+.page-header {
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Cards (keep your look, work fine with .card Bootstrap structure) */
+.card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    border: none; /* override Bootstrap's default border */
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* User info section in Create Ticket */
+.user-box {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #eef5ff;
+    margin-bottom: 18px;
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--brand-blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 24px;
+    width: 100%;
+}
+
+.user-item-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.user-item-value {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Form */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.form-label {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    font: inherit;
+    resize: vertical;
+    min-height: 90px;
+    background: #fff;
+}
+
+.form-help {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.btn {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--brand-blue);
+    color: #fff;
+}
+
+    .btn-primary:hover {
+        filter: brightness(0.95);
+        box-shadow: 0 4px 10px rgba(13,110,253,0.25);
+    }
+
+/* Tickets table */
+.ticket-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.ticket-count {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 480px;
+}
+
+thead {
+    background: #f1f3f5;
+}
+
+th, td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.badge-open, .badge-resolved {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.badge-open {
+    background: #fff3cd;
+    color: #664d03;
+}
+
+.badge-resolved {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+/* Mobile sidebar button */
+#toggleSidebar {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1100;
+    font-size: 26px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--brand-blue);
+    color: #fff;
+    cursor: pointer;
+}
+
+#welcomeUser {
+    font-size: 20px;
+    font-weight: 600;
+}
+/* subtle hover for rows */
+tbody tr:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease;
+}
+
+/* --------- RESPONSIVE --------- */
+@media (max-width: 1024px) {
+    .main {
+        padding: 20px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .layout {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 80px 16px 24px;
+    }
+
+    .main-inner {
+        max-width: 100%;
+    }
+
+    #toggleSidebar {
+        display: block;
+    }
+
+    #welcomeUser {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.25s ease;
+    }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+    .user-grid {
+        grid-template-columns: 1fr;
+        gap: 10px 16px;
+    }
+
+    .ticket-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 16px 14px;
+    }
+}
+
+/* spinner for submit */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: .2em;
+}
+
+main {
+    padding: 28px;
+}
+
+@media (max-width: 768px) {
+    main {
+        margin-left: 0;
+        padding: 16px;
+    }
+}
+
+.card {
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(12,40,80,0.04);
+    overflow: visible !important;
+}
+
+    .card .card-body {
+        padding: 18px;
+    }
+
+h3, h5, h6 {
+    color: #0b3b78;
+}
+
+table.table thead th {
+    border-bottom: 2px solid #eef3fb;
+}
+
+.qty-input {
+    width: 80px;
+}
+
+.pay-btn {
+    background: #5eb7f7;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+#pay-now {
+    background: #5eb7f7;
+}
+
+.pay-btn:hover {
+    background: var(--royal);
+    color: #fff;
+}
+
+.customer-card {
+    background: var(--sky);
+    border: 2px solid var(--card-border);
+    padding: 16px;
+    border-radius: 10px;
+    display: none;
+}
+
+    .customer-card p {
+        margin-bottom: 6px;
+    }
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f6fb;
+}
+
+    .history-item:last-child {
+        border-bottom: 0;
+    }
+
+.success-card {
+    padding: 28px;
+    border-radius: 12px;
+    border: 2px solid #cfe9d7;
+    box-shadow: 0 8px 24px rgba(50,120,70,0.06);
+}
+
+.success-tick {
+    font-size: 70px;
+    color: #1aa34a;
+    line-height: 1;
+}
+
+@media print {
+    #sidebarContainer, .btn, .nav {
+        display: none !important;
+    }
+
+    main {
+        margin-left: 0 !important;
+    }
+}
